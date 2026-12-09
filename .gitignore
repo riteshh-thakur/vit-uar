@@ -1,0 +1,15 @@
+# outputs, data and weights are not part of the repository
+/work_dirs/
+/datasets/
+/data/
+/pretrained/
+/demo_out/
+*.pth
+*.pkl
+# Python / build artefacts
+__pycache__/
+*.pyc
+*.so
+/build/
+/dist/
+*.egg-info/
