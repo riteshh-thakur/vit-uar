@@ -13,3 +13,8 @@ __pycache__/
 /build/
 /dist/
 *.egg-info/
+
+# trained checkpoints and results (kept locally, never pushed)
+/outputs/
+# local link to the pretrained weights
+/pretrained

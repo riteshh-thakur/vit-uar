@@ -7,6 +7,7 @@ kept unchanged, so every gain comes from the architecture.
 
 One change set covers all sizes (T, S, B, L) and all three benchmarks:
 **SUIM** (semantic segmentation, UperNet), **USIS10K** and **UIIS** (instance segmentation, Mask R-CNN).
+The same backbone with a light DPT head gives **ViT-Depth** for monocular metric depth on **FLSea-VI** (see [depth/](depth)).
 
 ## What ViT-UAR changes
 
@@ -73,6 +74,16 @@ RI reefs/invertebrates, FV fish/vertebrates and SR sea-floor/rocks.
 
 † ImageNet-22K pretraining (AugReg).
 
+### FLSea-VI, monocular metric depth (ViT-Depth = ViT-UAR-T + DPT head), full depth range
+
+| Model | #Param | RMSE (m) | RMSE log | SILog | AbsRel |
+|---|---:|---:|---:|---:|---:|
+| UW-Depth (published, RGB only) | 15.6M | 0.596 | 0.171 | 0.127 | 0.137 |
+| **ViT-Depth** | **12.39M** | 0.625 | 0.169 | 0.123 | 0.136 |
+
+Lower is better. ViT-Depth is behind on RMSE and slightly ahead on the other three; see [depth/](depth) for the ranges
+below 5 m and 1 m.
+
 ### UIIS
 
 Configs for T, S and B† are provided in [`configs/uiis/`](configs/uiis). No UIIS results are reported yet.
@@ -88,6 +99,7 @@ vit-uar/
 │   └── uiis/          Mask R-CNN on UIIS: T, S, B†
 ├── tools/             train / test launchers, export, demo, metrics, SUIM preparation
 ├── tests/             CPU build checks
+├── depth/             ViT-Depth: depth head, FLSea-VI data preparation, training, testing (own README)
 ├── detection/         ViT-UWA detection code base (MMDetection), used unchanged except as noted below
 └── segmentation/      ViT-UWA segmentation code base (MMSegmentation)
 ```
