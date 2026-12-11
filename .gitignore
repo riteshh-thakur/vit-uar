@@ -18,3 +18,9 @@ __pycache__/
 /outputs/
 # local link to the pretrained weights
 /pretrained
+# third-party (copyrighted) material used to build the comparison figures; kept locally only
+/imageresults/base_papers/
+/imageresults/**/base_paper_panels/
+/imageresults/**/comparison_figure.png
+# third-party comparison models and their weights (run only, never modified; kept locally)
+/comparison_models/
